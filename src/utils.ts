@@ -1,5 +1,5 @@
 import { isArray, mapValues } from 'lodash'
-import { isPlainObject, omitUndefined } from 'ytil'
+import { isPlainObject, omitUndefined } from '@mosdev/ytil'
 
 export function prepareData(data: unknown): unknown {
   return recursivelyRemoveUndefined(data)

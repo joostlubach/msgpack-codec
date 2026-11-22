@@ -1,5 +1,5 @@
 {
-  "name": "msgpack-codec",
+  "name": "@mosdev/msgpack-codec",
   "version": "0.0.1",
   "description": "socket.io parser based on latest msgpack",
   "private": true,
@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "lodash": "^4.17.21",
-    "ytil": "workspace:^"
+    "@mosdev/ytil": "workspace:^"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.10.0",
