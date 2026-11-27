@@ -11,6 +11,12 @@ import { Decodable, Encoded, ExtensionTypeCodec, ExtensionTypeDowngrade } from '
 export default class MsgpackCodec {
 
   private extensionCodec = new ExtensionCodec()
+  private extensionChecks: Array<(input: unknown) => boolean> = []
+
+  /** Whether the value is encoded by one of the registered extension types. */
+  public isExtensionType(value: unknown) {
+    return this.extensionChecks.some(check => check(value))
+  }
 
   public encode<T>(data: T, options: Omit<EncoderOptions<never>, 'extensionCodec'> = {}): Encoded {
     try {
@@ -40,6 +46,7 @@ export default class MsgpackCodec {
       throw new Error(`Extension type must be between 0x00 and 0xFF, got 0x${type.toString(16)}`)
     }
 
+    this.extensionChecks.push(check)
     this.extensionCodec.register({
       type,
       encode: val => check(val) ? encode(val as T) : null,
